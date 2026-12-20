@@ -7,6 +7,7 @@ import {
   hourShareOfWeek,
   onlyLabel
 } from '../utils/departmentReportExport';
+import Icon from './Icon';
 
 function utilColor(pct: number): string {
   if (pct >= 75) return '#d32f2f';
@@ -65,10 +66,10 @@ export default function DepartmentReportSection({
         {report && report.meetings.length > 0 && (
           <div className="panel-actions">
             <button className="export-pdf-btn" onClick={() => exportDepartmentReportPDF(report)}>
-              📄 Download PDF
+              <Icon name="pdf" /> Download PDF
             </button>
             <button className="export-excel-btn" onClick={() => exportDepartmentReportExcel(report)}>
-              📊 Download Excel
+              <Icon name="excel" /> Download Excel
             </button>
           </div>
         )}
@@ -109,7 +110,7 @@ export default function DepartmentReportSection({
           </p>
           <div className="virtual-note">
             <span>
-              💻 Virtual / online rooms excluded:{' '}
+              <Icon name="virtual" /> Virtual / online rooms excluded:{' '}
               {virtualRooms.length ? <strong>{virtualRooms.join(', ')}</strong> : <span className="muted">none marked</span>}
             </span>
             {onManageVirtualRooms && (
@@ -121,7 +122,7 @@ export default function DepartmentReportSection({
           {report.rooms.some((r) => r.noClasses) && (
             <div className="virtual-note">
               <span>
-                🏫 Rooms with no classes this semester, included as free capacity:{' '}
+                <Icon name="room" /> Rooms with no classes this semester, included as free capacity:{' '}
                 <strong>
                   {report.rooms
                     .filter((r) => r.noClasses)

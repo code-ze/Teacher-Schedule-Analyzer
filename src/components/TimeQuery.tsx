@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { WORK_DAYS, WORK_HOURS, extractClassId } from '../config';
 import type { Teacher } from '../types';
+import Icon from './Icon';
 
 function parseTimeToHourKey(input: string): string | null {
   let s = input.trim().toLowerCase().replace(/\s+/g, '');
@@ -221,7 +222,7 @@ export default function TimeQuery({ teachers }: { teachers: Record<string, Teach
       {busyResults && (
         <div className="results">
           <div className="results-title">
-            📅 In class at {busyHourKey} <span className="count-pill">{busyTotal}</span>
+            <Icon name="calendar" /> In class at {busyHourKey} <span className="count-pill">{busyTotal}</span>
           </div>
           {busyTotal === 0 ? (
             <div className="empty-state">No classes found at {busyHourKey}.</div>
@@ -283,7 +284,7 @@ export default function TimeQuery({ teachers }: { teachers: Record<string, Teach
                       {items.map((it) => (
                         <li key={it.name} className="result-item result-free">
                           <div className="result-name">{it.name}</div>
-                          <div className="result-meta">✅ Free for {it.freeHours} hours</div>
+                          <div className="result-meta"><Icon name="check" /> Free for {it.freeHours} hours</div>
                         </li>
                       ))}
                     </ul>

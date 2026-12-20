@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { AssignedRoom } from '../utils/departmentReport';
+import Icon from './Icon';
 
 interface Props {
   departments: string[];
@@ -46,7 +47,7 @@ export default function AssignedRoomsPanel({ departments, roomNames, assignedRoo
           {assignedRooms.length === 0 && <span className="muted">None yet.</span>}
           {assignedRooms.map((a) => (
             <span className="virtual-chip" key={a.room}>
-              🏫 {a.room} · {a.departments.join(', ')}
+              <Icon name="room" /> {a.room} · {a.departments.join(', ')}
               {inFile.has(a.room.toLowerCase()) && <span className="muted"> (has classes in this file)</span>}
               <button aria-label={`Remove ${a.room}`} onClick={() => onChange(assignedRooms.filter((x) => x.room !== a.room))}>
                 ✕

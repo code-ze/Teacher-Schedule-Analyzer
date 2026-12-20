@@ -45,7 +45,7 @@ describe('SearchPage', () => {
   it('counts matches in every kind of result from one box', () => {
     render(<Harness />);
     type('HL203');
-    expect(active()).toBe('📚Classes1');
+    expect(active()).toBe('Classes1');
     const counts = Array.from(document.querySelectorAll('.subnav-count')).map((e) => e.textContent);
     expect(counts).toEqual(['1', '1', '0', '0']);
     expect(screen.getByText('1 section found')).toBeTruthy();
@@ -55,7 +55,7 @@ describe('SearchPage', () => {
     let opened = '';
     render(<Harness onOpenStudent={(id) => (opened = id)} />);
     type('26S12');
-    expect(active()).toBe('🎓Students1');
+    expect(active()).toBe('Students1');
     fireEvent.click(screen.getByText('Sara Example'));
     expect(opened).toBe('26S1234');
   });
@@ -63,7 +63,7 @@ describe('SearchPage', () => {
   it('shows an instructor list filtered by the same box', () => {
     render(<Harness />);
     type('Teacher C');
-    expect(active()).toBe('📚Classes1');
+    expect(active()).toBe('Classes1');
     fireEvent.click(screen.getByRole('tab', { name: /Instructors/ }));
     expect(screen.getByText('1 instructors')).toBeTruthy();
   });

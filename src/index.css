@@ -95,6 +95,12 @@ select { cursor: pointer; padding-right: 8px; }
   gap: 16px;
   flex-wrap: wrap;
 }
+/* Line icons (lucide) sit on the text baseline. */
+.icon { display: inline-block; vertical-align: -0.17em; flex-shrink: 0; }
+.subnav-item .icon, .tab .icon { margin-right: 2px; }
+.upload-icon { color: var(--accent); }
+.home-card-icon { color: var(--accent); }
+
 .brand { display: flex; align-items: center; gap: 14px; min-width: 0; background: none; border: none; color: inherit; text-align: left; cursor: pointer; padding: 0; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-title { font-size: 1.3em; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }

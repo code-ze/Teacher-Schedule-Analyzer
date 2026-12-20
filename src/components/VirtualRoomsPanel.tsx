@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { CourseSection } from '../types';
 import { suggestVirtualRooms } from '../utils/virtualRooms';
+import Icon from './Icon';
 
 interface Props {
   courses: Record<string, CourseSection>;
@@ -49,7 +50,7 @@ export default function VirtualRoomsPanel({ courses, roomNames, virtualRooms, on
           {virtualRooms.length === 0 && <span className="muted">None yet.</span>}
           {virtualRooms.map((room) => (
             <span className="virtual-chip" key={room}>
-              💻 {room}
+              <Icon name="virtual" /> {room}
               {!known.has(room.toLowerCase()) && <span className="muted"> (not in this file)</span>}
               <button aria-label={`Unmark ${room}`} onClick={() => remove(room)}>
                 ✕

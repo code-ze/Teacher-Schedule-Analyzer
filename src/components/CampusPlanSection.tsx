@@ -5,6 +5,7 @@ import { SPACE_REPORT_CONFIG } from '../utils/spaceReport/config';
 import type { DepartmentFacilities } from '../utils/spaceReport/facilities';
 import type { StudentData } from '../utils/students/students';
 import { buildCampusPlan, type CampusPlan, type ClassBrief, type Week } from '../utils/campusPlan';
+import Icon from './Icon';
 
 const config = SPACE_REPORT_CONFIG;
 const n = (v: number) => v.toLocaleString();
@@ -198,7 +199,7 @@ export default function CampusPlanSection({ courses, departments, virtualRooms, 
         {plans.length > 0 && (
           <div className="panel-actions">
             <button className="export-excel-btn" onClick={() => exportExcel(plan)}>
-              📊 Download Excel
+              <Icon name="excel" /> Download Excel
             </button>
           </div>
         )}
@@ -257,7 +258,7 @@ export default function CampusPlanSection({ courses, departments, virtualRooms, 
 
           {corrections.map((p) => (
             <div className="cp-callout" key={p.department}>
-              ⚠️ <strong>{p.department}</strong> keeps Thursday afternoon (classes to 18:00), so its week is {p.week.total}{' '}
+              <Icon name="warning" /> <strong>{p.department}</strong> keeps Thursday afternoon (classes to 18:00), so its week is {p.week.total}{' '}
               hours and it needs <strong>{p.classrooms.planning} classrooms</strong> at 80%. If Thursday ended at 14:00 for
               it too (as the proposal assumes for every unit), the figure would be {p.classrooms.planningProposalWeek}.
             </div>

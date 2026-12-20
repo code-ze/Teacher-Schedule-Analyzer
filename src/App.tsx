@@ -19,6 +19,7 @@ import { loadAssignedRooms, saveAssignedRooms } from './utils/assignedRooms';
 import type { AssignedRoom } from './utils/departmentReport';
 import { useScheduleData } from './hooks/useScheduleData';
 import { TABS, type SearchScope, type TabId } from './tabs';
+import Icon from './components/Icon';
 
 type DeptView = 'report' | 'use' | 'space';
 type AvailView = 'free' | 'meeting';
@@ -112,7 +113,7 @@ export default function App() {
         <div className="app-header-inner">
           <button className="brand" onClick={() => hasData && openTab('home')} aria-label="Home">
             <span className="brand-mark" aria-hidden>
-              📚
+              <Icon name="lens" size={24} />
             </span>
             <span className="brand-text">
               <span className="brand-title">Schedule Lens</span>
@@ -135,7 +136,7 @@ export default function App() {
                 title={t.description}
                 onClick={() => openTab(t.id)}
               >
-                <span aria-hidden>{t.icon}</span> {t.label}
+                <Icon name={t.icon} /> {t.label}
               </button>
             ))}
           </div>
@@ -163,7 +164,7 @@ export default function App() {
 
         {!loading && !hasData && students && (
           <div className="empty-state" style={{ marginTop: 16 }}>
-            🎓 Student data loaded ({students.students.length.toLocaleString()} students from {studentFileName}). Now drop
+            <Icon name="students" /> Student data loaded ({students.students.length.toLocaleString()} students from {studentFileName}). Now drop
             the timetable to see it in the Students section.
           </div>
         )}
@@ -206,8 +207,8 @@ export default function App() {
                 value={availView}
                 onChange={setAvailView}
                 items={[
-                  { id: 'free', label: 'Who is free?', icon: '🕒' },
-                  { id: 'meeting', label: 'Find a meeting time', icon: '🗓️' }
+                  { id: 'free', label: 'Who is free?', icon: 'clock' },
+                  { id: 'meeting', label: 'Find a meeting time', icon: 'meeting' }
                 ]}
               />
               <div hidden={availView !== 'free'}>
@@ -224,9 +225,9 @@ export default function App() {
                 value={deptView}
                 onChange={setDeptView}
                 items={[
-                  { id: 'report', label: 'Room report', icon: '📑' },
-                  { id: 'use', label: 'Room use at a glance', icon: '📊' },
-                  { id: 'space', label: 'Space report (PDF)', icon: '🏢' }
+                  { id: 'report', label: 'Room report', icon: 'report' },
+                  { id: 'use', label: 'Room use at a glance', icon: 'chart' },
+                  { id: 'space', label: 'Space report (PDF)', icon: 'building' }
                 ]}
               />
               <div hidden={deptView !== 'report'}>
@@ -285,7 +286,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="app-footer">© Amjad Al Kharusi · Built with the help of AI (Claude)</footer>
+      <footer className="app-footer">© Amjad Al Kharusi</footer>
     </>
   );
 }

@@ -4,6 +4,7 @@ import { SPACE_REPORT_CONFIG } from '../utils/spaceReport/config';
 import type { SpaceAnalysis } from '../utils/spaceReport/analyze';
 import { readFacilitiesWorkbook, type DepartmentFacilities } from '../utils/spaceReport/facilities';
 import { buildSpaceReportPDF } from '../utils/spaceReport/pdf';
+import Icon from './Icon';
 
 const ITERATIONS = 50;
 const config = SPACE_REPORT_CONFIG;
@@ -105,7 +106,7 @@ export default function SpaceReportSection({ courses, departments, timetableName
         {status === 'done' && (
           <div className="panel-actions">
             <button className="export-pdf-btn" onClick={download}>
-              📄 Download PDF
+              <Icon name="pdf" /> Download PDF
             </button>
           </div>
         )}
@@ -138,10 +139,10 @@ export default function SpaceReportSection({ courses, departments, timetableName
           >
             {facilities ? (
               <span>
-                ✅ <strong>{facilitiesName}</strong> — {facilities.map((f) => f.department).join(', ')}
+                <Icon name="check" /> <strong>{facilitiesName}</strong> — {facilities.map((f) => f.department).join(', ')}
               </span>
             ) : (
-              <span>📥 Drop the “Department Facilities” Excel here, or click to choose it</span>
+              <span><Icon name="upload" /> Drop the “Department Facilities” Excel here, or click to choose it</span>
             )}
             <input
               ref={inputRef}
