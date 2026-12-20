@@ -1,7 +1,9 @@
+import Icon, { type IconName } from './Icon';
+
 interface Item<T extends string> {
   id: T;
   label: string;
-  icon?: string;
+  icon?: IconName;
   /** Shown as a small count after the label. */
   count?: number;
   disabled?: boolean;
@@ -27,7 +29,7 @@ export default function SubNav<T extends string>({ items, value, onChange, label
           disabled={it.disabled}
           onClick={() => onChange(it.id)}
         >
-          {it.icon && <span aria-hidden>{it.icon}</span>}
+          {it.icon && <Icon name={it.icon} />}
           {it.label}
           {it.count !== undefined && <span className="subnav-count">{it.count.toLocaleString()}</span>}
         </button>

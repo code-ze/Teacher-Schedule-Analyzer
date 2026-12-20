@@ -10,7 +10,6 @@ import DepartmentReportSection from './components/DepartmentReportSection';
 import SpaceReportSection from './components/SpaceReportSection';
 import CampusPlanSection from './components/CampusPlanSection';
 import StudentsSection from './components/StudentsSection';
-import ProposalCheckSection from './components/ProposalCheckSection';
 import VirtualRoomsPanel from './components/VirtualRoomsPanel';
 import AssignedRoomsPanel from './components/AssignedRoomsPanel';
 import { buildStudentIndex } from './utils/students/students';
@@ -20,6 +19,7 @@ import { loadAssignedRooms, saveAssignedRooms } from './utils/assignedRooms';
 import type { AssignedRoom } from './utils/departmentReport';
 import { useScheduleData } from './hooks/useScheduleData';
 import { TABS, type SearchScope, type TabId } from './tabs';
+import Icon from './components/Icon';
 
 type DeptView = 'report' | 'use' | 'space';
 type AvailView = 'free' | 'meeting';
@@ -113,11 +113,11 @@ export default function App() {
         <div className="app-header-inner">
           <button className="brand" onClick={() => hasData && openTab('home')} aria-label="Home">
             <span className="brand-mark" aria-hidden>
-              📚
+              <Icon name="lens" size={24} />
             </span>
             <span className="brand-text">
-              <span className="brand-title">Teacher Schedule Analyzer</span>
-              <span className="brand-sub">Classes, rooms, instructors and students from your timetable</span>
+              <span className="brand-title">Schedule Lens</span>
+              <span className="brand-sub">Timetables, rooms and students</span>
             </span>
           </button>
           {hasData && <FileUpload compact fileNames={fileNames} onFiles={(files) => loadFiles(files)} />}
@@ -136,7 +136,7 @@ export default function App() {
                 title={t.description}
                 onClick={() => openTab(t.id)}
               >
-                <span aria-hidden>{t.icon}</span> {t.label}
+                <Icon name={t.icon} /> {t.label}
               </button>
             ))}
           </div>
@@ -164,7 +164,7 @@ export default function App() {
 
         {!loading && !hasData && students && (
           <div className="empty-state" style={{ marginTop: 16 }}>
-            🎓 Student data loaded ({students.students.length.toLocaleString()} students from {studentFileName}). Now drop
+            <Icon name="students" /> Student data loaded ({students.students.length.toLocaleString()} students from {studentFileName}). Now drop
             the timetable to see it in the Students section.
           </div>
         )}
@@ -207,8 +207,8 @@ export default function App() {
                 value={availView}
                 onChange={setAvailView}
                 items={[
-                  { id: 'free', label: 'Who is free?', icon: '🕒' },
-                  { id: 'meeting', label: 'Find a meeting time', icon: '🗓️' }
+                  { id: 'free', label: 'Who is free?', icon: 'clock' },
+                  { id: 'meeting', label: 'Find a meeting time', icon: 'meeting' }
                 ]}
               />
               <div hidden={availView !== 'free'}>
@@ -225,9 +225,9 @@ export default function App() {
                 value={deptView}
                 onChange={setDeptView}
                 items={[
-                  { id: 'report', label: 'Room report', icon: '📑' },
-                  { id: 'use', label: 'Room use at a glance', icon: '📊' },
-                  { id: 'space', label: 'Space report (PDF)', icon: '🏢' }
+                  { id: 'report', label: 'Room report', icon: 'report' },
+                  { id: 'use', label: 'Room use at a glance', icon: 'chart' },
+                  { id: 'space', label: 'Space report (PDF)', icon: 'building' }
                 ]}
               />
               <div hidden={deptView !== 'report'}>
@@ -269,18 +269,6 @@ export default function App() {
                 onOpenTab={(t) =>
                   t === 'space' ? openDepartments('space') : t === 'rooms' ? openSearch('', 'rooms') : openTab(t)
                 }
-              />
-            </div>
-
-            {/* Temporary: remove after the proposal review. */}
-            <div hidden={tab !== 'check'}>
-              <ProposalCheckSection
-                courses={data.courses}
-                virtualRooms={virtualRooms}
-                students={students}
-                facilities={facilities.data}
-                onOpenStudents={() => openTab('students')}
-                onOpenSpace={() => openDepartments('space')}
               />
             </div>
 

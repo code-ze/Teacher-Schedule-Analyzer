@@ -81,7 +81,7 @@ export default function CourseSearch({ courses, departments, sectionSizes, query
           type="search"
           className="grow"
           aria-label="Search classes"
-          placeholder="🔍 Course code, name, instructor or room…"
+          placeholder="Course code, name, instructor or room…"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);

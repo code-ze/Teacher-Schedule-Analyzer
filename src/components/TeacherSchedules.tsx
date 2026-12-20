@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { WORK_DAYS, WORK_HOURS } from '../config';
 import type { Teacher } from '../types';
 import { exportTeachersExcel, exportTeachersPDF } from '../utils/exporters';
+import Icon from './Icon';
 
 const PAGE_SIZE = 40;
 
@@ -112,10 +113,10 @@ export default function TeacherSchedules({ teachers, query }: Props) {
         </div>
         <div className="panel-actions">
           <button className="export-pdf-btn" onClick={() => exportTeachersPDF(filtered)}>
-            📄 PDF
+            <Icon name="pdf" /> PDF
           </button>
           <button className="export-excel-btn" onClick={() => exportTeachersExcel(filtered)}>
-            📊 Excel
+            <Icon name="excel" /> Excel
           </button>
         </div>
       </div>
@@ -127,7 +128,7 @@ export default function TeacherSchedules({ teachers, query }: Props) {
           type="search"
           className="grow"
           aria-label="Search instructors"
-          placeholder="🔍 Search instructors…"
+          placeholder="Search instructors…"
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);

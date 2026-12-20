@@ -6,6 +6,7 @@ import CourseSearch, { searchSections } from './CourseSearch';
 import TeacherSchedules, { searchTeachers } from './TeacherSchedules';
 import ClassroomsSection, { searchRooms } from './ClassroomsSection';
 import SubNav from './SubNav';
+import Icon from './Icon';
 
 interface Props {
   data: ProcessedData;
@@ -76,7 +77,7 @@ export default function SearchPage({
           type="search"
           className="search-input"
           aria-label="Search"
-          placeholder="🔍 Course code or name, room, instructor or student ID…"
+          placeholder="Course code or name, room, instructor or student ID…"
           value={query}
           onChange={(e) => onQuery(e.target.value)}
           autoFocus
@@ -86,10 +87,10 @@ export default function SearchPage({
           value={scope}
           onChange={onScope}
           items={[
-            { id: 'classes', label: 'Classes', icon: '📚', count: counts.classes },
-            { id: 'rooms', label: 'Rooms', icon: '🏫', count: counts.rooms },
-            { id: 'instructors', label: 'Instructors', icon: '👩‍🏫', count: counts.instructors },
-            { id: 'students', label: 'Students', icon: '🎓', count: counts.students }
+            { id: 'classes', label: 'Classes', icon: 'classes', count: counts.classes },
+            { id: 'rooms', label: 'Rooms', icon: 'room', count: counts.rooms },
+            { id: 'instructors', label: 'Instructors', icon: 'instructor', count: counts.instructors },
+            { id: 'students', label: 'Students', icon: 'students', count: counts.students }
           ]}
         />
         <p className="search-hint">
@@ -104,7 +105,7 @@ export default function SearchPage({
       {scope === 'rooms' && (
         <>
           <details className="settings-details">
-            <summary>⚙️ Room settings: online rooms (e.g. BO004) and rooms with no classes (e.g. HL103)</summary>
+            <summary><Icon name="settings" /> Room settings: online rooms (e.g. BO004) and rooms with no classes (e.g. HL103)</summary>
             {roomSettings}
           </details>
           <ClassroomsSection classrooms={data.classrooms} part="rooms" query={query} {...roomProps} />
@@ -136,7 +137,7 @@ export default function SearchPage({
                   <strong>{p.name || p.id}</strong>
                   <span className="muted">
                     {p.id} · {p.department} · {p.enrolments.length} courses
-                    {p.clashes.length ? ' · ⚠ clash' : ''}
+                    {p.clashes.length ? ' · clash' : ''}
                   </span>
                 </button>
               ))}

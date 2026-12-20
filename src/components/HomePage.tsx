@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ProcessedData } from '../types';
 import { exportAllDataJSON } from '../utils/exporters';
 import type { TabId } from '../tabs';
+import Icon, { type IconName } from './Icon';
 
 interface Props {
   data: ProcessedData;
@@ -19,38 +20,38 @@ export default function HomePage({ data, fileNames, studentCount, onOpenTab, onS
   const rooms = Object.keys(data.classrooms).length;
   const sections = Object.keys(data.courses).length;
 
-  const cards: { tab: TabId; icon: string; title: string; desc: string; stat: string }[] = [
+  const cards: { tab: TabId; icon: IconName; title: string; desc: string; stat: string }[] = [
     {
       tab: 'search',
-      icon: '🔎',
+      icon: 'search',
       title: 'Find a class or room',
       desc: 'Where and when a class meets, a room’s or instructor’s week',
       stat: `${sections.toLocaleString()} sections · ${rooms} rooms`
     },
     {
       tab: 'departments',
-      icon: '🏛️',
+      icon: 'departments',
       title: 'Room use by department',
       desc: 'How each department uses its rooms, with PDF / Excel reports and the space report',
       stat: `${data.departments.length} departments`
     },
     {
       tab: 'campus',
-      icon: '🧭',
+      icon: 'compass',
       title: 'Campus plan',
       desc: 'Classrooms and labs needed, rooms used today, timetable issues, students and staff',
       stat: 'Pick departments'
     },
     {
       tab: 'availability',
-      icon: '🕒',
+      icon: 'clock',
       title: 'Instructor availability',
       desc: 'Who is free at a time, and a meeting time that suits a group',
       stat: `${teachers} instructors`
     },
     {
       tab: 'students',
-      icon: '🎓',
+      icon: 'students',
       title: 'Students',
       desc: 'Status (OJT, suspended…), student timetables, clashes and class sizes',
       stat: studentCount !== null ? `${studentCount.toLocaleString()} students` : 'Add the student file'
@@ -82,7 +83,7 @@ export default function HomePage({ data, fileNames, studentCount, onOpenTab, onS
         </form>
         <div className="home-meta">
           <span>
-            📄 {fileNames.join(', ') || 'Timetable'} · {data.totalClasses.toLocaleString()} classes a week ·{' '}
+            <Icon name="pdf" /> {fileNames.join(', ') || 'Timetable'} · {data.totalClasses.toLocaleString()} classes a week ·{' '}
             {teachers} instructors · {rooms} rooms
             {studentCount !== null ? ` · ${studentCount.toLocaleString()} students` : ''}
           </span>
@@ -96,7 +97,7 @@ export default function HomePage({ data, fileNames, studentCount, onOpenTab, onS
         {cards.map((c) => (
           <button key={c.tab} className="home-card" onClick={() => onOpenTab(c.tab)}>
             <span className="home-card-icon" aria-hidden>
-              {c.icon}
+              <Icon name={c.icon} size={26} />
             </span>
             <span className="home-card-title">{c.title}</span>
             <span className="home-card-desc">{c.desc}</span>

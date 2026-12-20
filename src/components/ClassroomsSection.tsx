@@ -13,6 +13,7 @@ import {
   exportDepartmentUtilizationPDF,
   type BuildingCourseRow
 } from '../utils/exporters';
+import Icon from './Icon';
 
 const ROOM_PAGE_SIZE = 30;
 
@@ -60,7 +61,7 @@ function ClassroomCard({ classroom, isVirtual, onToggleVirtual }: CardProps) {
         <span className="classroom-name">{classroom.name}</span>
         {isVirtual ? (
           <span className="occupancy-badge virtual-badge" title="Marked as a virtual / online room: not counted in utilization">
-            💻 Virtual
+            <Icon name="virtual" /> Virtual
           </span>
         ) : (
           <span className={`occupancy-badge occupancy-${classroom.occupancyCategory}`}>{pct}%</span>
@@ -81,14 +82,14 @@ function ClassroomCard({ classroom, isVirtual, onToggleVirtual }: CardProps) {
           {onToggleVirtual && (
             <div className="virtual-toggle">
               <button className="btn-outline" onClick={() => onToggleVirtual(classroom.name)}>
-                {isVirtual ? '🏫 Mark as a real room' : '💻 Mark as virtual / online room'}
+                {isVirtual ? <><Icon name="room" /> Mark as a real room</> : <><Icon name="virtual" /> Mark as virtual / online room</>}
               </button>
               {isVirtual && <span className="muted">Not counted in utilization or reports.</span>}
             </div>
           )}
           {departments.length > 0 && (
             <div className="classroom-departments">
-              <span className="departments-label">🏛️ Departments using this room:</span>
+              <span className="departments-label"><Icon name="departments" /> Departments using this room:</span>
               {departments.map((d) => (
                 <span className="dept-chip" key={d}>
                   {d}
@@ -287,10 +288,10 @@ export default function ClassroomsSection({
           {departmentStats.length > 0 && (
             <div className="panel-actions">
               <button className="export-pdf-btn" onClick={() => exportDepartmentUtilizationPDF(exportedStats)}>
-                📄 PDF
+                <Icon name="pdf" /> PDF
               </button>
               <button className="export-excel-btn" onClick={() => exportDepartmentUtilizationExcel(exportedStats)}>
-                📊 Excel
+                <Icon name="excel" /> Excel
               </button>
             </div>
           )}
@@ -350,10 +351,10 @@ export default function ClassroomsSection({
           </div>
           <div className="panel-actions">
             <button className="export-pdf-btn" onClick={() => exportClassroomsPDF(filteredClassrooms, virtualSet)}>
-              📄 PDF
+              <Icon name="pdf" /> PDF
             </button>
             <button className="export-excel-btn" onClick={() => exportClassroomsExcel(filteredClassrooms, virtualSet)}>
-              📊 Excel
+              <Icon name="excel" /> Excel
             </button>
           </div>
         </div>
@@ -389,7 +390,7 @@ export default function ClassroomsSection({
             type="search"
             className="grow"
             aria-label="Search rooms"
-            placeholder="🔍 Rooms, e.g. hl102, hl205 (comma-separated)"
+            placeholder="Rooms, e.g. hl102, hl205 (comma-separated)"
             value={roomSearch}
             onChange={(e) => {
               setRoomSearch(e.target.value);
@@ -402,7 +403,7 @@ export default function ClassroomsSection({
             type="search"
             className="building-input"
             aria-label="Building code"
-            placeholder="🏢 Building code, e.g. hl"
+            placeholder="Building code, e.g. hl"
             value={buildingSearch}
             onChange={(e) => setBuildingSearch(e.target.value)}
           />
@@ -415,15 +416,15 @@ export default function ClassroomsSection({
           <div className="subpanel">
             <div className="subpanel-header">
               <strong>
-                🏢 Building <span className="upper">{buildingPrefix}</span> · {buildingResults.length} course(s)
+                <Icon name="building" /> Building <span className="upper">{buildingPrefix}</span> · {buildingResults.length} course(s)
               </strong>
               {buildingResults.length > 0 && (
                 <span className="panel-actions">
                   <button className="export-pdf-btn" onClick={() => exportBuildingPDF(buildingPrefix, buildingResults)}>
-                    📄 PDF
+                    <Icon name="pdf" /> PDF
                   </button>
                   <button className="export-excel-btn" onClick={() => exportBuildingExcel(buildingPrefix, buildingResults)}>
-                    📊 Excel
+                    <Icon name="excel" /> Excel
                   </button>
                 </span>
               )}

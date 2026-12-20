@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import Icon from './Icon';
 
 interface FileUploadProps {
   onFiles: (files: FileList) => void;
@@ -29,7 +30,7 @@ export default function FileUpload({ onFiles, compact = false, fileNames = [] }:
     return (
       <div className="file-bar">
         <span className="file-bar-name" title={fileNames.join(', ')}>
-          📄 {fileNames.join(', ') || 'Timetable loaded'}
+          <Icon name="pdf" /> {fileNames.join(', ') || 'Timetable loaded'}
         </span>
         <button className="btn btn-light btn-sm" type="button" onClick={() => inputRef.current?.click()}>
           Load another file
@@ -56,7 +57,7 @@ export default function FileUpload({ onFiles, compact = false, fileNames = [] }:
         }}
       >
         <div className="upload-icon" aria-hidden>
-          📂
+          <Icon name="folder" size={44} />
         </div>
         <div className="upload-text">Drop your timetable file here</div>
         <div className="upload-hint">CSV, Excel (.xlsx / .xls) or the Oracle “CollegeTimeTable” export</div>
@@ -67,19 +68,19 @@ export default function FileUpload({ onFiles, compact = false, fileNames = [] }:
       </div>
       <ul className="upload-features">
         <li>
-          <strong>🕒 Availability</strong>
+          <strong><Icon name="clock" /> Availability</strong>
           <span>Who is teaching or free at any time</span>
         </li>
         <li>
-          <strong>🗓️ Meeting finder</strong>
+          <strong><Icon name="meeting" /> Meeting finder</strong>
           <span>Common free slots for a group of instructors</span>
         </li>
         <li>
-          <strong>🏫 Rooms</strong>
+          <strong><Icon name="room" /> Rooms</strong>
           <span>Occupancy per room, building and department</span>
         </li>
         <li>
-          <strong>📑 Reports</strong>
+          <strong><Icon name="report" /> Reports</strong>
           <span>Shareable PDF and Excel utilization reports</span>
         </li>
       </ul>

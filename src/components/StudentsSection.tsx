@@ -5,6 +5,7 @@ import { WORK_DAYS } from '../config';
 import type { CourseSection } from '../types';
 import { toMinutes } from '../utils/departmentReport';
 import { buildStudentIndex, HEAT_HOURS, type StudentData, type StudentProfile } from '../utils/students/students';
+import Icon from './Icon';
 
 interface Props {
   students: StudentData | null;
@@ -224,7 +225,7 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
             if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files);
           }}
         >
-          📥 Drop the student Excel here, or click to choose it
+          <Icon name="upload" /> Drop the student Excel here, or click to choose it
           <input
             ref={inputRef}
             type="file"
@@ -353,12 +354,12 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
         value={view}
         onChange={setView}
         items={[
-          { id: 'overview', label: 'Overview', icon: '📊' },
-          { id: 'status', label: 'Status (OJT, suspended…)', icon: '🏷️', count: statusRows.length },
-          { id: 'find', label: 'Find a student', icon: '🔎' },
-          { id: 'clashes', label: 'Clashes', icon: '⚠️', count: index.clashes.length },
-          { id: 'sizes', label: 'Class sizes', icon: '👥' },
-          { id: 'campus', label: 'On campus', icon: '🗓️' }
+          { id: 'overview', label: 'Overview', icon: 'chart' },
+          { id: 'status', label: 'Status (OJT, suspended…)', icon: 'tag', count: statusRows.length },
+          { id: 'find', label: 'Find a student', icon: 'search' },
+          { id: 'clashes', label: 'Clashes', icon: 'warning', count: index.clashes.length },
+          { id: 'sizes', label: 'Class sizes', icon: 'users' },
+          { id: 'campus', label: 'On campus', icon: 'meeting' }
         ]}
       />
       {view === 'overview' && (
@@ -373,7 +374,7 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
           </div>
           <div className="panel-actions">
             <button className="export-excel-btn" onClick={exportSizes}>
-              📊 Class sizes &amp; clashes (Excel)
+              <Icon name="excel" /> Class sizes &amp; clashes (Excel)
             </button>
             <button className="btn-link" onClick={onClear}>
               Remove student data
@@ -449,7 +450,7 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
           </div>
           <div className="panel-actions">
             <button className="export-excel-btn" onClick={exportStatus} disabled={statusShown.length === 0}>
-              📊 Excel
+              <Icon name="excel" /> Excel
             </button>
           </div>
         </div>
@@ -488,7 +489,7 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
             type="search"
             className="grow"
             aria-label="Search status list"
-            placeholder="🔍 Student ID or name…"
+            placeholder="Student ID or name…"
             value={statusQuery}
             onChange={(e) => setStatusQuery(e.target.value)}
           />
@@ -569,7 +570,7 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
             type="search"
             className="grow"
             aria-label="Search students"
-            placeholder="🔍 Student ID or name…"
+            placeholder="Student ID or name…"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -585,7 +586,7 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
                 <strong>{p.name || p.id}</strong>
                 <span className="muted">
                   {p.id} · {p.department} · {p.enrolments.length} courses
-                  {p.clashes.length ? ' · ⚠ clash' : ''}
+                  {p.clashes.length ? ' · clash' : ''}
                 </span>
               </button>
             ))}
@@ -611,7 +612,7 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
           </div>
         </div>
         {index.clashes.length === 0 ? (
-          <div className="empty-state">No student has two classes at the same time. 🎉</div>
+          <div className="empty-state">No student has two classes at the same time.</div>
         ) : (
           <div className="table-scroll">
             <table className="data-table">
@@ -675,7 +676,7 @@ export default function StudentsSection({ students, fileName, courses, onFiles, 
             type="search"
             className="grow"
             aria-label="Filter sections"
-            placeholder="🔍 Course code, name, instructor or room…"
+            placeholder="Course code, name, instructor or room…"
             value={sizeQuery}
             onChange={(e) => setSizeQuery(e.target.value)}
           />
