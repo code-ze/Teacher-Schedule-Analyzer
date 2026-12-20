@@ -10,7 +10,6 @@ import DepartmentReportSection from './components/DepartmentReportSection';
 import SpaceReportSection from './components/SpaceReportSection';
 import CampusPlanSection from './components/CampusPlanSection';
 import StudentsSection from './components/StudentsSection';
-import ProposalCheckSection from './components/ProposalCheckSection';
 import VirtualRoomsPanel from './components/VirtualRoomsPanel';
 import AssignedRoomsPanel from './components/AssignedRoomsPanel';
 import { buildStudentIndex } from './utils/students/students';
@@ -116,8 +115,8 @@ export default function App() {
               📚
             </span>
             <span className="brand-text">
-              <span className="brand-title">Teacher Schedule Analyzer</span>
-              <span className="brand-sub">Classes, rooms, instructors and students from your timetable</span>
+              <span className="brand-title">Schedule Lens</span>
+              <span className="brand-sub">Timetable, room and student insights in one place</span>
             </span>
           </button>
           {hasData && <FileUpload compact fileNames={fileNames} onFiles={(files) => loadFiles(files)} />}
@@ -269,18 +268,6 @@ export default function App() {
                 onOpenTab={(t) =>
                   t === 'space' ? openDepartments('space') : t === 'rooms' ? openSearch('', 'rooms') : openTab(t)
                 }
-              />
-            </div>
-
-            {/* Temporary: remove after the proposal review. */}
-            <div hidden={tab !== 'check'}>
-              <ProposalCheckSection
-                courses={data.courses}
-                virtualRooms={virtualRooms}
-                students={students}
-                facilities={facilities.data}
-                onOpenStudents={() => openTab('students')}
-                onOpenSpace={() => openDepartments('space')}
               />
             </div>
 
