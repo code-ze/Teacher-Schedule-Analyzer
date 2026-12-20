@@ -116,7 +116,7 @@ export default function App() {
             </span>
             <span className="brand-text">
               <span className="brand-title">Schedule Lens</span>
-              <span className="brand-sub">Timetable, room and student insights in one place</span>
+              <span className="brand-sub">Timetables, rooms and students</span>
             </span>
           </button>
           {hasData && <FileUpload compact fileNames={fileNames} onFiles={(files) => loadFiles(files)} />}
@@ -285,7 +285,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="app-footer">© Amjad Al Kharusi</footer>
+      <footer className="app-footer">© Amjad Al Kharusi · Built with the help of AI (Claude)</footer>
     </>
   );
 }
